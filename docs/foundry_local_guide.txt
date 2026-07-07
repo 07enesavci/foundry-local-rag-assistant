@@ -1,0 +1,55 @@
+Microsoft Foundry Local - User Guide
+
+What is Foundry Local?
+Microsoft Foundry Local is an end-to-end local AI solution that allows developers to run large language models (LLMs) completely on their own device. No cloud account, no GPU, and no internet connection are required during inference.
+
+Key Features:
+- On-device inference: All AI processing happens locally on your machine
+- Model catalog: Curated collection of optimized AI models ready to download
+- Hardware acceleration: Automatically uses CPU, GPU, or NPU as available
+- Zero network calls during inference: Full privacy for sensitive data
+- Cross-platform: Works on Windows, macOS, and Linux
+- Developer-friendly SDK: Python, JavaScript, and REST API support
+
+Supported Models:
+Foundry Local supports a variety of optimized models including:
+- Phi-3.5 Mini (3.8B parameters) - fast and efficient for general Q&A
+- Phi-3 Medium (14B parameters) - better quality but slower
+- Qwen3 Embedding (0.6B) - for generating text embeddings
+- Llama variants - open-source models from Meta
+
+Installation:
+On Windows: winget install Microsoft.FoundryLocal
+On macOS: brew install microsoft/foundry-local/foundry-local
+On Linux: Follow the official documentation
+
+Python SDK Usage:
+Install: pip install foundry-local-sdk
+
+Basic example:
+  from foundry_local import FoundryLocalManager
+
+  manager = FoundryLocalManager("phi-3.5-mini")
+  response = manager.complete("What is machine learning?")
+  print(response)
+
+Embedding example:
+  embeddings = manager.embed(["Hello world", "Goodbye world"])
+  # Returns list of float vectors
+
+System Requirements:
+- Windows 11 (or Windows 10 version 1903+), macOS 12+, or Linux
+- Minimum 8GB RAM (16GB recommended)
+- 10GB free disk space for model downloads
+- Internet connection only for initial model download
+
+Model Downloads:
+Models are downloaded automatically on first use and cached locally. Subsequent runs work completely offline. Models are stored in the user's AppData folder.
+
+REST API:
+Foundry Local also exposes an OpenAI-compatible REST API on localhost:
+  GET  http://localhost:5273/v1/models
+  POST http://localhost:5273/v1/chat/completions
+  POST http://localhost:5273/v1/embeddings
+
+This allows any OpenAI-compatible client library to work with Foundry Local.

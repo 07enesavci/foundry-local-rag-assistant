@@ -1,0 +1,44 @@
+Python Programming Basics
+
+Python is a high-level, interpreted programming language known for its simplicity and readability.
+
+Key Features:
+- Easy to learn syntax that resembles plain English
+- Dynamic typing: no need to declare variable types
+- Interpreted: code runs line by line without compilation
+- Cross-platform: runs on Windows, macOS, Linux
+
+Variables and Data Types:
+Python supports integers (int), floating point numbers (float), strings (str), booleans (bool), lists, dictionaries, and tuples.
+
+Example:
+  name = "Alice"
+  age = 20
+  gpa = 3.8
+  is_student = True
+
+Functions:
+Functions are defined with the 'def' keyword.
+
+Example:
+  def greet(name):
+      return f"Hello, {name}!"
+
+Lists:
+Lists are ordered, mutable collections.
+  fruits = ["apple", "banana", "cherry"]
+  fruits.append("date")
+
+Dictionaries:
+Key-value pairs for storing structured data.
+  student = {"name": "Bob", "grade": "A"}
+
+Control Flow:
+Use if/elif/else for conditions, for/while for loops.
+  for fruit in fruits:
+      print(fruit)
+
+Modules and Imports:
+Python has a rich standard library. Use import to include modules.
+  import math
+  print(math.sqrt(16))  # 4.0

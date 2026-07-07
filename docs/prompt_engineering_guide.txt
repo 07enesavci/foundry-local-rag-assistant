@@ -1,0 +1,85 @@
+Prompt Engineering for RAG Q&A Systems
+
+What is Prompt Engineering?
+Prompt engineering is the practice of carefully designing the text inputs given to a language model to reliably elicit accurate, useful, and safe responses. In a RAG system, prompt design is as important as retrieval quality — even perfect context is useless if the model is not instructed to use it correctly.
+
+The Two Core Prompt Roles
+Modern LLMs use a chat format with distinct message roles:
+
+System message: Persistent instructions that define the model's behavior for the entire conversation. The model treats this as its "operating manual." Set here once; the model follows it throughout.
+
+User message: The human's question or request for a specific turn. In a RAG pipeline, the user message contains both the retrieved context and the actual question.
+
+Basic RAG System Prompt Template
+  You are a helpful assistant that answers questions based ONLY on the provided context.
+  If the answer cannot be found in the context, say exactly:
+  "I don't have that information in my knowledge base."
+  Always cite the source document in your answer.
+
+Why "ONLY the context"?
+Without this constraint the LLM will combine retrieved facts with its training knowledge, producing answers that appear grounded but include fabricated details. The strict instruction ensures every claim in the answer traces back to the retrieved documents.
+
+Why cite sources?
+Source citations allow users to verify answers and build trust in the system. They also make hallucinations immediately visible: if the model cites "foundry_local_guide.txt" but the fact is not in that file, something went wrong in retrieval.
+
+Constructing the User Message
+A well-structured user message for RAG:
+
+  Context:
+  [Source: rag_explained.txt]
+  RAG stands for Retrieval-Augmented Generation...
+
+  ---
+
+  [Source: foundry_local_guide.txt]
+  Foundry Local provides offline model inference...
+
+  Question: What is RAG and how does it use Foundry Local?
+
+Key elements:
+  - Label each context chunk with its source filename
+  - Separate chunks with a clear delimiter (--- works well)
+  - Place the question after the context so the model reads the evidence first
+
+Prompt Engineering Techniques
+
+Zero-shot: Give only the task instruction, no examples. Good default for RAG.
+  "Answer using only the context provided."
+
+Few-shot: Include 1-2 example Q&A pairs to show the desired format.
+  Useful when you need structured output (JSON, bullet lists).
+
+Chain-of-thought: Ask the model to reason step by step before answering.
+  "Think step by step, then answer." Improves accuracy on complex questions.
+
+Instruction specificity: Vague instructions produce vague behavior.
+  BAD: "Be helpful."
+  GOOD: "Give a concise answer in 2-3 sentences. Always name the source document."
+
+Common Pitfalls and Fixes
+
+Problem: Model ignores context and answers from training data.
+Fix: Add "Do NOT use any knowledge outside of the provided context." to the system prompt.
+
+Problem: Model says "I don't know" even when the answer is in the context.
+Fix: Check retrieval — the relevant chunk may not be reaching the model. Increase top_k or improve chunking.
+
+Problem: Answers are too long and unfocused.
+Fix: Add "Answer in 3 sentences or fewer." to the system prompt.
+
+Problem: Model fabricates source names.
+Fix: Include exact source filenames in the context and instruct: "Use only source names that appear in the context above."
+
+Responsible Output Design
+Always include a fallback instruction so the model declines gracefully instead of hallucinating:
+  "If you cannot find the answer in the provided documents, say:
+   I don't have that information in my knowledge base."
+
+This single instruction is the most important safety measure in a RAG system. It prevents the model from confidently stating wrong information when retrieval fails.
+
+Testing Your Prompts
+A prompt is not finished until it has been tested on:
+  1. Easy answerable questions — should answer correctly with source citation
+  2. Hard answerable questions — answer requires combining two chunks
+  3. Clearly unanswerable questions — must decline, not guess
+  4. Edge cases — empty input, very short questions, questions in a different language

@@ -1,0 +1,37 @@
+Retrieval-Augmented Generation (RAG) Explained
+
+What is RAG?
+RAG stands for Retrieval-Augmented Generation. It is an AI design pattern that combines information retrieval with language model generation to produce accurate, grounded answers.
+
+Why Do We Need RAG?
+Large language models (LLMs) are trained on large datasets but have a knowledge cutoff date. They can hallucinate (make up) information when asked about specific, private, or recent topics. RAG solves this by retrieving relevant information from a custom knowledge base before generating an answer.
+
+How RAG Works - Three Steps:
+1. RETRIEVE: The user's question is converted into a numeric vector (embedding). This vector is compared against a database of document embeddings to find the most similar/relevant text chunks.
+
+2. AUGMENT: The retrieved text chunks are added to the prompt as context. The LLM now has access to specific, relevant information it might not have learned during training.
+
+3. GENERATE: The LLM generates an answer using both its training knowledge and the retrieved context. This produces more accurate, factual, and source-grounded responses.
+
+Key Components of a RAG System:
+- Embedding Model: Converts text into numeric vectors that capture semantic meaning
+- Vector Database: Stores document embeddings for fast similarity search
+- LLM: Generates natural language answers from retrieved context
+- Document Ingestion Pipeline: Processes and chunks documents into the vector store
+
+Benefits of RAG:
+- Reduced hallucination: Answers are grounded in real documents
+- Up-to-date information: Easy to add new documents without retraining
+- Source attribution: Can cite which document an answer came from
+- Privacy: Can use private documents without sending them to the cloud
+- Cost-effective: No need to fine-tune the LLM
+
+RAG vs Fine-Tuning:
+RAG is preferred when: you need to update knowledge frequently, you have private data, or you want to cite sources.
+Fine-tuning is preferred when: you need to change the model's behavior or style, not just its knowledge.
+
+Example Use Cases:
+- Customer support chatbot answering from a FAQ database
+- Legal assistant searching case documents
+- Medical assistant searching clinical notes
+- Student helper answering from course materials
