@@ -1,5 +1,9 @@
 # Local RAG AI Assistant with Microsoft Foundry Local
 
+[![CI](https://github.com/07enesavci/foundry-local-rag-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/07enesavci/foundry-local-rag-assistant/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/07enesavci/foundry-local-rag-assistant)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/07enesavci/foundry-local-rag-assistant?sort=semver)](https://github.com/07enesavci/foundry-local-rag-assistant/releases)
+
 A fully offline Q&A chatbot built with the RAG (Retrieval-Augmented Generation) pattern, powered by Microsoft Foundry Local. No internet connection required after initial model download.
 
 **Features:**
